@@ -77,7 +77,7 @@ h1, h2, h3 { font-weight: 800; }
 .buddy-talk { animation: talk .6s ease-in-out 2; }
 .buddy-bubble { animation: pop .25s ease-out; transform-origin: bottom left; }
 .spark { position: absolute; bottom: 88%; font-size: 26px; animation: spark 1.3s ease-out forwards; }
-@media (max-width: 640px) { .buddy-bubble { font-size: 16px; max-width: 11rem; } .buddy-body svg { width: 84px !important; height: 84px !important; } }
+@media (max-width: 639px) { .buddy-body svg { width: 60px !important; height: 60px !important; } .buddy-bubble { transform-origin: left center; } }
 @media (prefers-reduced-motion: reduce) { .buddy-body, .buddy-bubble, .spark, .toy { animation: none !important; } }
 
 /* Toy-style bottom buttons */
@@ -88,3 +88,22 @@ h1, h2, h3 { font-weight: 800; }
 .toy:hover { transform: translateY(-3px) rotate(-1.5deg); animation: wiggle .5s ease-in-out; }
 .toy:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(43,58,74,.28); }
 .toy:focus-visible { outline: 4px solid var(--primary); outline-offset: 3px; }
+
+/* Phones: smaller toy buttons so the bottom bar stays slim */
+@media (max-width: 639px) {
+  .toy { min-height: 62px; padding: 5px 2px; border-radius: 20px; font-size: 14px; box-shadow: 0 4px 0 rgba(43,58,74,.28); }
+  .toy .em { font-size: 27px; }
+  .card { border-radius: 26px; }
+}
+
+/* Cleaner headings and controls */
+.title { font-weight: 900; font-size: clamp(1.7rem, 6vw, 2.5rem); line-height: 1.15; text-wrap: balance; color: var(--ink); }
+.roundbtn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border: 3px solid var(--ink); border-radius: 999px;
+  background: #fff; font-size: 22px; font-weight: 900; box-shadow: 0 4px 0 rgba(43,58,74,.18); cursor: pointer; transition: transform .15s; position: relative; overflow: hidden; }
+.roundbtn:hover { transform: translateY(-2px); }
+.roundbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(43,58,74,.18); }
+.roundbtn:focus-visible { outline: 4px solid var(--primary); outline-offset: 3px; }
+.seg { display: flex; gap: 2px; padding: 4px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow-x: auto; scrollbar-width: none; }
+.seg a { flex: 1 1 0; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 8px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+.seg a[aria-current="page"] { background: var(--primary); color: #fff; }
+.seg a:not([aria-current="page"]):hover { background: #eef6ff; }

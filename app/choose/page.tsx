@@ -16,13 +16,13 @@ export default async function Choose() {
   if (!kids.length) redirect("/children");
   return (
     <Shell wide>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="card px-7 py-2 text-4xl">Who&apos;s learning today?</h1>
-        <HoldButton href="/settings">Grown-ups</HoldButton>
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="title">Who&apos;s learning today?</h1>
+        <HoldButton href="/settings" />
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="flex flex-wrap justify-center gap-5">
         {kids.map((k, i) => (
-          <form key={k.id} action={startLearning}>
+          <form key={k.id} action={startLearning} className="w-full sm:w-[17rem]">
             <input type="hidden" name="id" value={k.id} />
             <button className="card flex w-full cursor-pointer flex-col items-center gap-3 p-6 transition-transform hover:-translate-y-1" style={{ background: BG[i % 4] }}>
               <Avatar kind={k.avatar} size={150} live />

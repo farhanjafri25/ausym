@@ -17,12 +17,14 @@ export default async function LearnLayout({ children, params }: { children: Reac
   const plain = child.sense.includes("Plain background");
   return (
     <LearnProvider childId={child.id} name={child.nickname} avatar={child.avatar} level={child.level} comm={child.comm} initialStars={stars} quiet={child.sense.includes("Quiet sound")}>
-      <div data-calm={calm ? "1" : "0"} className="min-h-screen pb-64">
+      <div data-calm={calm ? "1" : "0"} className="min-h-screen pb-52 sm:pb-64">
         {!plain && <Scene />}
         <ChildHeader />
-        <main className="mx-auto w-full max-w-5xl px-6 py-6">{children}</main>
-        <Buddy />
-        <SupportStrip />
+        <main className="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 sm:py-6">{children}</main>
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20">
+          <Buddy />
+          <SupportStrip />
+        </div>
       </div>
     </LearnProvider>
   );

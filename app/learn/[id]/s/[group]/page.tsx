@@ -9,7 +9,7 @@ export default async function Subject({ params }: { params: Promise<{ id: string
   const list = ACTIVITIES.filter((a) => a.group === g.key);
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="card self-start px-7 py-2 text-4xl">{g.emoji} {g.title}</h1>
+      <h1 className="title">{g.emoji} {g.title}</h1>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((a) => (
           <Link key={a.key} href={`/learn/${id}/a/${a.key}`} className="card tile" style={{ background: g.bg }}>
@@ -18,7 +18,6 @@ export default async function Subject({ params }: { params: Promise<{ id: string
           </Link>
         ))}
       </div>
-      <Link href={g.key === "games" ? `/learn/${id}` : `/learn/${id}/academics`} className="btn self-start">← Back</Link>
     </div>
   );
 }

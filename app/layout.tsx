@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Ausym",
   description: "Calm, gentle learning and communication for autistic children.",
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#e8f4ff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

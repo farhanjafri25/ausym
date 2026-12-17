@@ -21,7 +21,7 @@ export default async function LearnHome({ params }: { params: Promise<{ id: stri
   ];
   return (
     <div className="flex flex-col gap-7">
-      <h1 className="card mx-auto px-8 py-3 text-center text-4xl">Hi, {child.nickname}! What shall we do?</h1>
+      <h1 className="title text-center">Hi, {child.nickname}! What shall we do?</h1>
 
       <section className="card flex flex-wrap items-center justify-center gap-4 p-4" aria-label="Today's plan">
         {now ? (

@@ -50,7 +50,7 @@ export function MemoryGame({ back }: { back: string }) {
   const cols = deck.length <= 4 ? 2 : 4;
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center gap-5">
-      <h1 className="card px-7 py-2 text-3xl">{peek ? "Look at the pictures" : "Find the pairs"}</h1>
+      <h1 className="title">{peek ? "Look at the pictures" : "Find the pairs"}</h1>
       <div className="grid w-full gap-4" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, maxWidth: cols === 2 ? 300 : 560 }}>
         {deck.map((e, k) => {
           const shown = peek || up.includes(k) || matched.includes(k);

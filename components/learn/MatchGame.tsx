@@ -52,7 +52,7 @@ export function MatchGame({ back }: { back: string }) {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center gap-5">
-      <h1 className="card px-7 py-2 text-3xl">Find the matching pairs</h1>
+      <h1 className="title">Find the matching pairs</h1>
       <div className="grid w-full grid-cols-2 gap-8">
         {col(items, (id) => !matched.includes(id) && (setSel(id), setMsg("")), true)}
         {col(right, tapRight, false)}

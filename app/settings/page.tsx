@@ -9,7 +9,7 @@ import { addWord, deleteAccount, removeChild, removeWord, savePlan, setLevel, si
 import { AGE_LABEL, LEVELS, MAX_CHILDREN } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
-const TABS = [["children", "Children"], ["progress", "Progress"], ["learning", "Learning"], ["account", "My account"]] as const;
+const TABS = [["children", "Children"], ["progress", "Progress"], ["learning", "Learning"], ["account", "Account"]] as const;
 
 export default async function Settings({ searchParams }: { searchParams: Promise<{ tab?: string; child?: string }> }) {
   const me = await requireAccount();
@@ -25,13 +25,13 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const lBack = lk ? `/settings?tab=learning&child=${lk.id}` : "/settings?tab=learning";
   return (
     <Shell wide>
-      <div className="flex items-center justify-between">
-        <h1 className="card px-7 py-2 text-3xl">Grown-ups</h1>
-        <Link href="/choose" className="btn">← Back to children</Link>
+      <div className="flex items-center gap-3">
+        <Link href="/choose" className="roundbtn" aria-label="Back to children">←</Link>
+        <h1 className="title">Grown-ups</h1>
       </div>
-      <nav className="flex flex-wrap gap-3" aria-label="Settings sections">
+      <nav className="seg" aria-label="Settings sections">
         {TABS.map(([k, label]) => (
-          <Link key={k} href={`/settings?tab=${k}`} aria-current={tab === k ? "page" : undefined} className="chip" aria-pressed={tab === k}>{label}</Link>
+          <Link key={k} href={`/settings?tab=${k}`} aria-current={tab === k ? "page" : undefined}>{label}</Link>
         ))}
       </nav>
 

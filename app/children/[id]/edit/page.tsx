@@ -15,7 +15,7 @@ export default async function EditChild({ params, searchParams }: { params: Prom
   if (!child) notFound();
   return (
     <Shell steps={me.onboarded_at ? undefined : 3}>
-      <Link href={from === "settings" ? "/settings?tab=children" : "/children"} className="font-bold underline">← Back</Link>
+      <Link href={from === "settings" ? "/settings?tab=children" : "/children"} className="inline-flex min-h-11 items-center font-bold underline">← Back</Link>
       <ChildForm child={child} from={from} />
     </Shell>
   );

@@ -65,7 +65,7 @@ export function PuzzleGame({ back }: { back: string }) {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center gap-5">
-      <h1 className="card px-7 py-2 text-3xl">Put the picture together</h1>
+      <h1 className="title">Put the picture together</h1>
       <div className="flex flex-wrap items-start justify-center gap-8">
         <div className="relative border-[3px] border-[var(--ink)] bg-white" style={{ width: board + 6, height: board + 6 }} role="group" aria-label="Puzzle board">
           <div className="grid" style={{ gridTemplateColumns: `repeat(${cols}, ${cw}px)`, gridTemplateRows: `repeat(${rows}, ${ch}px)` }}>

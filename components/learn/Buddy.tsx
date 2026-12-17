@@ -19,8 +19,8 @@ export function Buddy() {
   const [poke, setPoke] = useState(0);
 
   return (
-    <div className="buddy pointer-events-none fixed bottom-[8.5rem] left-3 z-10 flex items-end gap-2 sm:left-6" data-mood={mood}>
-      <button type="button" className="pointer-events-auto relative" aria-label={`${L.name}'s friend. Tap to say hi`}
+    <div className="buddy pointer-events-auto relative flex items-center gap-2 border-t-[3px] border-[var(--ink)] bg-[#FFFBEF] px-3 py-1 sm:pointer-events-none sm:absolute sm:bottom-full sm:left-6 sm:mb-4 sm:items-end sm:border-0 sm:bg-transparent sm:p-0" data-mood={mood}>
+      <button type="button" className="pointer-events-auto relative shrink-0" aria-label={`${L.name}'s friend. Tap to say hi`}
         onClick={() => { setPoke((k) => k + 1); L.say("Hee hee! Hello!", "cheer"); }}>
         <span key={`${n}-${poke}`} className={`buddy-body buddy-${mood} block`}>
           <Avatar kind={L.avatar} size={124} live={mood === "idle" || mood === "talk"} />
@@ -32,7 +32,7 @@ export function Buddy() {
         )}
       </button>
       {shown && text && (
-        <p key={n} role="status" aria-live="polite" className="buddy-bubble mb-10 max-w-[15rem] rounded-3xl border-[3px] border-[var(--ink)] bg-white px-4 py-2 text-lg font-extrabold leading-snug shadow-[0_5px_0_rgba(43,58,74,.18)]">
+        <p key={n} role="status" aria-live="polite" className="buddy-bubble flex-1 text-base font-extrabold leading-snug sm:mb-10 sm:max-w-[15rem] sm:flex-none sm:rounded-3xl sm:border-[3px] sm:border-[var(--ink)] sm:bg-white sm:px-4 sm:py-2 sm:text-lg sm:shadow-[0_5px_0_rgba(43,58,74,.18)]">
           {text}
         </p>
       )}

@@ -14,7 +14,7 @@ export default async function NewChild({ searchParams }: { searchParams: Promise
   const { from } = await searchParams;
   return (
     <Shell steps={me.onboarded_at ? undefined : 3}>
-      <Link href={from === "settings" ? "/settings?tab=children" : "/children"} className="font-bold underline">← Back</Link>
+      <Link href={from === "settings" ? "/settings?tab=children" : "/children"} className="inline-flex min-h-11 items-center font-bold underline">← Back</Link>
       <ChildForm from={from} />
     </Shell>
   );

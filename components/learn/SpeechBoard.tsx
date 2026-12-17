@@ -30,7 +30,7 @@ export function SpeechBoard({ words }: { words: string[] }) {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-5">
-      <h1 className="card self-start px-7 py-2 text-3xl">Speech board</h1>
+      <h1 className="title">Speech board</h1>
 
       <div className="card flex min-h-28 flex-wrap items-center gap-3 p-4" aria-live="polite" aria-label="My sentence">
         {strip.length === 0 && <span className="note text-lg">Tap pictures to build a sentence.</span>}
