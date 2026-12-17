@@ -21,11 +21,13 @@ export async function requestCode(_p: FormState, fd: FormData): Promise<FormStat
     return { step: "email", email, switchTo: "signup", error: "We couldn't find an account with that email. Please create an account first." };
   if (mode === "signup" && exists)
     return { step: "email", email, switchTo: "login", error: "That email already has an account. Please sign in instead." };
+  const resend = str(fd, "resend") === "1"; // asking again from the code screen: stay on that screen if it fails
+  const failStep = resend ? "code" : "email";
   const code = await createOtp(email);
-  if (!code) return { step: "email", email, error: "We've already sent a few codes. Please wait a little and try again." };
+  if (!code) return { step: failStep, email, error: "We've already sent a few codes. Please wait a little and try again." };
   const sent = await sendCodeEmail(email, code);
-  if (!sent.ok) return { step: "email", email, error: "We couldn't send the email just now. Please try again in a moment." };
-  return { step: "code", email, notice: "We've sent a 6-digit code to your email." };
+  if (!sent.ok) return { step: failStep, email, error: "We couldn't send the email just now. Please try again in a moment." };
+  return { step: "code", email, notice: resend ? "We've sent you a new code. Use the newest one." : "We've sent a 6-digit code to your email." };
 }
 
 export async function verifyCode(_p: FormState, fd: FormData): Promise<FormState> {
